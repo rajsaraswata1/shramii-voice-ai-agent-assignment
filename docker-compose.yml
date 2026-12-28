@@ -1,0 +1,12 @@
+# Local mock databases only; the password is a throwaway development default.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: voice_agent
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["./sql/init-test-db.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:27017:27017"]
