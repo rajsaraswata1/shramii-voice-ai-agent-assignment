@@ -1,0 +1,25 @@
+digraph flow {
+  rankdir=TB; fontname="Helvetica"; node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  start [label="10 booked visits (day graph loops)", fillcolor="#ffffff"];
+  calling [label="Calling agent\nIVR 1/2/3, redial, wrong key, do-not-call"];
+  detail [label="Detail agent\nproblem, landmark, slot -> JSON\n(safety rules on every reply)"];
+  rag [label="RAG: FAQ + price list", fillcolor="#f3f3f3"];
+  decision [label="Decision agent\nkeep / move / release + one-line reason"];
+  human [label="Human handoff\nqueue: decisions.needs_human = true", fillcolor="#fde8d7"];
+  record [label="Record\ntranscript, JSON, decision (MongoDB)"];
+  wait [label="Fill free slots from waiting list\n(pending confirmation)"];
+  end [label="Final schedule (PostgreSQL)", fillcolor="#e3f4e1"];
+  start -> calling;
+  calling -> detail [label="1 confirm / 3 reschedule"];
+  calling -> decision [label="2 cancel / no answer /\nwrong key / do-not-call /\nspoken emergency or cancel"];
+  detail -> rag [label="question", style=dashed, dir=both];
+  calling -> rag [style=dashed, dir=both];
+  detail -> decision;
+  decision -> human [label="unclear / urgent /\nunknown answer"];
+  decision -> record [label="clear"];
+  human -> record;
+  record -> calling [label="next visit", style=dashed];
+  record -> wait [label="all calls done"];
+  wait -> end;
+}

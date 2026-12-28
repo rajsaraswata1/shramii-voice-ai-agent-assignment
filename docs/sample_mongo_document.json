@@ -1,0 +1,23 @@
+{
+  "run_id": "5df823fa",
+  "visit_id": 9,
+  "customer_id": 9,
+  "data": {
+    "appliance_problem": "AC thanda nahi kar raha",
+    "landmark": "Metro station ke paas",
+    "preferred_slot": "16-18",
+    "time_certainty": "exact",
+    "time_hint": "shaam 4 baje",
+    "will_be_home": null,
+    "wants_cancel": false,
+    "urgent": false,
+    "do_not_call": false
+  },
+  "error": null,
+  "created_at": {
+    "$date": "2026-12-27T08:09:14.377Z"
+  },
+  "_id": {
+    "$oid": "6b30c7aa7aa6a5fd59d70c0a"
+  }
+}

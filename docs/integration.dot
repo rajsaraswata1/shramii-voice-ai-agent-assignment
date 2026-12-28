@@ -1,0 +1,19 @@
+digraph i {
+  rankdir=TB; nodesep=0.5; ranksep=0.45; node [shape=box, style="rounded,filled", fillcolor="#eef4fb", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=9];
+  platform [label="Existing booking platform\nbookings, customers, technicians", fillcolor="#f3f3f3"];
+  adapter [label="Integration API\nverify signature, de-duplicate"];
+  queue [label="Call job queue\n(calling hours, DNC check)"];
+  agents [label="LangGraph agents"];
+  tel [label="Telephony\nTwilio / Exotel", fillcolor="#f3f3f3"];
+  dbs [label="PostgreSQL + MongoDB"];
+  outbox [label="Outbox worker\nretry with backoff"];
+  human [label="Ops dashboard\nhuman queue", fillcolor="#fde8d7"];
+  {rank=same; tel; agents;}
+  {rank=same; outbox; human;}
+  platform -> adapter [label="webhooks: booking.created,\nupdated, cancelled"];
+  adapter -> queue -> agents;
+  agents -> tel [label="start call / gather keys, speech", dir=both];
+  agents -> dbs [dir=both]; dbs -> outbox; dbs -> human;
+  outbox -> platform [label="PATCH booking\n(Idempotency-Key, If-Match)", constraint=false];
+}
