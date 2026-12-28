@@ -1,0 +1,19 @@
+{
+  "technicians": ["Ravi", "Imran", "Sunita"],
+  "customers": [
+    "Asha Verma", "Bharat Singh", "Charu Nair", "Deepak Rao", "Esha Kapoor",
+    "Farhan Ali", "Gita Iyer", "Harish Jain", "Isha Menon", "Jatin Shah",
+    "Kiran Das", "Lata Joshi", "Mohan Pillai", "Neha Gupta"
+  ],
+  "visits": [
+    [1, 1, "09-11", "AC"],             [2, 2, "09-11", "washing machine"],
+    [3, 3, "09-11", "fridge"],         [4, 1, "11-13", "microwave"],
+    [5, 2, "11-13", "AC"],             [6, 3, "11-13", "geyser"],
+    [7, 1, "14-16", "washing machine"],[8, 2, "14-16", "fridge"],
+    [9, 1, "16-18", "AC"],             [10, 2, "16-18", "microwave"]
+  ],
+  "waiting_list": [
+    [11, "AC", "09-11,11-13"], [12, "fridge", "14-16"],
+    [13, "geyser", "16-18,14-16"], [14, "washing machine", "11-13,14-16"]
+  ]
+}

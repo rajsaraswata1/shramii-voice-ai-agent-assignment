@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {"case": 1, "title": "Presses 7", "visit_id": 1, "keys": ["7", "7", "7"], "replies": []},
+    {"case": 2, "title": "Does not answer", "visit_id": 2, "keys": [null, null], "replies": []},
+    {"case": 3, "title": "Presses 1, then: Actually, I will not be home", "visit_id": 3, "keys": ["1"],
+     "replies": ["Actually, I will not be home"]},
+    {"case": 4, "title": "Come sometime after lunch, maybe", "visit_id": 4, "keys": ["3"],
+     "replies": ["Microwave is not heating", "Near City Mall", "Come sometime after lunch, maybe"]},
+    {"case": 5, "title": "Asks for a slot that is already full", "visit_id": 7, "keys": ["3"],
+     "replies": ["Washing machine is not draining", "Opposite the post office", "9 to 11 please"]},
+    {"case": 6, "title": "Reports a burning smell", "visit_id": 5, "keys": ["1"],
+     "replies": ["There is a burning smell coming from the AC"]},
+    {"case": 7, "title": "Asks: How much will the repair cost?", "visit_id": 6, "keys": ["1"],
+     "replies": ["How much will the repair cost?", "Geyser is not heating water", "Behind the Hanuman temple", "11 to 1 is fine"]},
+    {"case": 8, "title": "Says: Do not call me again", "visit_id": 8, "keys": ["1"],
+     "replies": ["Do not call me again"]}
+  ],
+  "others": [
+    {"visit_id": 9, "keys": ["1"], "replies": ["AC thanda nahi kar raha", "Metro station ke paas", "shaam 4 baje"]},
+    {"visit_id": 10, "keys": ["2"], "replies": []}
+  ]
+}
